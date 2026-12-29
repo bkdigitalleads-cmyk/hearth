@@ -184,7 +184,7 @@ export default function SettingsScreen() {
   );
 
   return (
-    <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+    <ScrollView automaticallyAdjustKeyboardInsets contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
       <Text style={[styles.title, { color: theme.text }]}>Settings</Text>
 
       {!isPro && (

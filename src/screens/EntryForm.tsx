@@ -269,6 +269,7 @@ export default function EntryFormModal({ visible, entryId, onClose }: Props) {
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={cancel}>
       <KeyboardAvoidingView
+        enabled={false}
         style={{ flex: 1, backgroundColor: theme.bg }}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
@@ -286,7 +287,7 @@ export default function EntryFormModal({ visible, entryId, onClose }: Props) {
           </Pressable>
         </View>
 
-        <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+        <ScrollView automaticallyAdjustKeyboardInsets contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
           {students.length > 1 && (
             <>
               <Text style={[styles.sectionLabel, { color: theme.textSecondary }]}>Student</Text>
@@ -419,6 +420,7 @@ export default function EntryFormModal({ visible, entryId, onClose }: Props) {
               placeholder="Long division, chapters 4–5 of Charlotte's Web, nature walk"
               placeholderTextColor={theme.textFaint}
               multiline
+              scrollEnabled={false}
             />
           </Card>
 

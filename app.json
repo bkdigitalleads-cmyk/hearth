@@ -38,7 +38,8 @@
         "expo-image-picker",
         {
           "photosPermission": "Hearth lets you attach photos of your student's work from your library to a lesson entry.",
-          "cameraPermission": "Hearth uses the camera to photograph work samples for your homeschool portfolio."
+          "cameraPermission": "Hearth uses the camera to photograph work samples for your homeschool portfolio.",
+          "microphonePermission": false
         }
       ]
     ],

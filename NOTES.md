@@ -2,6 +2,12 @@
 
 Newest first. One entry per commit: date, version/build, what changed and why.
 
+- 2027-01-01: App code, for the version after 1.0.8 build 13 (branch claude/trial-line, pull request, NOT merged, no build). The trial line on the upgrade screen.
+  - What changed: src/screens/Paywall.tsx: the line under the headline no longer falls back to the words "3 days free". It says "Start with 3 days free." only when the App Store reports a free trial on the weekly plan, and leaves that sentence out otherwise (also while the plans are still loading).
+  - Why: The six older apps carried those words fixed in the code. They are true today (the weekly plan has a 3 day trial in App Store Connect, checked Jan 1), but the screen would have gone on promising a trial if one were ever ended, as was done on Signature Maker and HTML Viewer. Still open: someone who already used a trial is shown trial wording and is charged at once; the newer apps check for that and this one does not yet.
+  - Before merging: raise ios.buildNumber (and the version) in app.json; this branch leaves them alone. Merging touches src/, so it builds.
+  - Noticed, not changed: AUDIT.md numbers 1, 2, 4 and 5 are still true (Jan 1 check); number 3 is out of date, the event ended Nov 20. Pull request 4 (the microphone line) is still open and should ship in the same version.
+  - Checked: npx tsc --noEmit passes. Not run in the simulator or on a phone. No purchases code, product id or database code touched.
 - 2027-01-01: Website only, no app build (app.json still 1.0.8 build 13; branch claude/site-store-link, pull request, merged on Brian's word the same evening). The big button on the front page said "Coming soon to the App Store" and went nowhere; it now says "Download Hearth on the App Store" and opens the app's store page (id 6810864311). Every em dash on the site pages is gone (index.html privacy.html support.html): each one became a comma, a colon, a full stop or a pair of brackets, and the page titles use a bar before the app name. No sentence changed its meaning; the privacy page says exactly what it said.
   - Why: the Jan 1 health check found the site text still carried em dashes (the rule for text other people read is none) and a button that had said Coming soon since before launch.
   - Noticed, not changed: Nothing new.

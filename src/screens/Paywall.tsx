@@ -168,7 +168,7 @@ export default function PaywallModal({ privacyUrl }: { privacyUrl: string }) {
           <Text style={[styles.subtitle, { color: theme.textSecondary }]}>
             {lifetimeFree
               ? 'Launch offer: Pro is free right now. Get it once and keep it forever.'
-              : `Start with ${weeklyTrial ?? '3 days free'}. Log every lesson, watch your days and hours fill up, and hand your district a clean attendance log and portfolio.`}
+              : `${weeklyTrial ? `Start with ${weeklyTrial}. ` : ''}Log every lesson, watch your days and hours fill up, and hand your district a clean attendance log and portfolio.`}
           </Text>
 
           <View style={styles.features}>

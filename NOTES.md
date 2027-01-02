@@ -2,6 +2,10 @@
 
 Newest first. One entry per commit: date, version/build, what changed and why.
 
+- 2027-01-01: Website only, no app build (app.json still 1.0.8 build 13; branch claude/site-store-link, pull request, merged on Brian's word the same evening). The big button on the front page said "Coming soon to the App Store" and went nowhere; it now says "Download Hearth on the App Store" and opens the app's store page (id 6810864311). Every em dash on the site pages is gone (index.html privacy.html support.html): each one became a comma, a colon, a full stop or a pair of brackets, and the page titles use a bar before the app name. No sentence changed its meaning; the privacy page says exactly what it said.
+  - Why: the Jan 1 health check found the site text still carried em dashes (the rule for text other people read is none) and a button that had said Coming soon since before launch.
+  - Noticed, not changed: Nothing new.
+  - Checked: no em dash or &mdash; left in the changed pages (script count), the page's structured data still parses, tag counts unchanged, the front page rendered at phone width with the new button, npx tsc --noEmit passes. .eas/workflows/deploy.yml does not list these files, so the merge starts no EAS build.
 - 2026-12-28: Version 1.0.8 build 13 (from 1.0.7 build 12; branch claude/keyboard-notes-and-name, pull request, NOT merged). One fix from the simulator sweep. The fixes were made and tried in the iPhone simulator on Dec 26 and 27 (scratch copies on Brian's Mac, the patches in ~/AppSim/shots) and are applied here unchanged.
   - Keyboard: on the lesson page the Notes box, and in Settings the name box, were covered by the keyboard. Both ScrollViews now have `automaticallyAdjustKeyboardInsets`; the lesson page's old KeyboardAvoidingView is switched off (`enabled={false}`) so the two do not add up, and the tall Notes box no longer scrolls inside itself, so the page follows the typing. Seen fixed in the simulator with five lines of notes. Nothing typed was ever lost; it could not be seen.
   - app.json: version 1.0.8, ios.buildNumber 13 ("scheme": "hearth" untouched).
